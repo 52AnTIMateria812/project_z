@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Панель Учета Посещаемости</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar glass-panel">
+            <div class="logo">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <h2>Attendly</h2>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" data-target="dashboard-view">
+                    <i class="fa-solid fa-chart-line"></i> Главная
+                </a>
+                <a href="#" class="nav-item" data-target="groups-view">
+                    <i class="fa-solid fa-users-rectangle"></i> Группы
+                </a>
+                <a href="#" class="nav-item" data-target="users-view">
+                    <i class="fa-solid fa-user-graduate"></i> Пользователи
+                </a>
+                <a href="#" class="nav-item" data-target="attendance-view">
+                    <i class="fa-solid fa-clipboard-user"></i> Посещаемость
+                </a>
+                <a href="#" class="nav-item" data-target="reports-view">
+                    <i class="fa-solid fa-file-invoice"></i> Отчеты
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-header glass-panel">
+                <div class="header-title">
+                    <h1 id="page-title">Обзор показателей</h1>
+                    <p id="page-subtitle">С возвращением, вот что происходит сегодня.</p>
+                </div>
+                <div class="user-profile">
+                    <div class="avatar"><i class="fa-solid fa-user"></i></div>
+                    <span>Преподаватель (Админ)</span>
+                </div>
+            </header>
+
+            <!-- Dashboard View -->
+            <section id="dashboard-view" class="view-section active">
+                <div class="stats-grid">
+                    <div class="stat-card glass-panel dark-glass">
+                        <i class="fa-solid fa-users"></i>
+                        <div class="stat-info">
+                            <h3>Всего студентов</h3>
+                            <p id="stat-students">--</p>
+                        </div>
+                    </div>
+                    <div class="stat-card glass-panel dark-glass">
+                        <i class="fa-solid fa-layer-group"></i>
+                        <div class="stat-info">
+                            <h3>Всего групп</h3>
+                            <p id="stat-groups">--</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Interactive Chart Area (placeholder graphic) -->
+                <div class="chart-container glass-panel mt-2">
+                    <h3>Последняя активность</h3>
+                    <div class="activity-placeholder">
+                        <p>Нет недавней активности. Начните с добавления групп и студентов!</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Groups View -->
+            <section id="groups-view" class="view-section">
+                <div class="action-bar glass-panel mb-2">
+                    <button class="btn primary-btn" id="btn-add-group"><i class="fa-solid fa-plus"></i> Новая группа</button>
+                </div>
+                <div class="groups-grid" id="groups-list">
+                    <!-- Dynamic Groups injected here -->
+                </div>
+            </section>
+
+            <!-- Users View -->
+            <section id="users-view" class="view-section">
+                <div class="action-bar glass-panel mb-2">
+                    <button class="btn primary-btn" id="btn-add-user"><i class="fa-solid fa-plus"></i> Добавить</button>
+                    <select id="user-role-filter" class="glass-input">
+                        <option value="">Все роли</option>
+                        <option value="student">Студенты</option>
+                        <option value="teacher">Преподаватели</option>
+                    </select>
+                </div>
+                <div class="table-container glass-panel">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Имя</th>
+                                <th>Роль</th>
+                                <th>Группа</th>
+                            </tr>
+                        </thead>
+                        <tbody id="users-table-body">
+                            <!-- Dynamic Users injected here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Attendance View -->
+            <section id="attendance-view" class="view-section">
+                <div class="action-bar glass-panel mb-2">
+                    <select id="attendance-group-select" class="glass-input">
+                        <option value="">Выберите группу...</option>
+                    </select>
+                    <input type="date" id="attendance-date" class="glass-input">
+                    <button class="btn primary-btn" id="btn-load-attendance">Загрузить список</button>
+                </div>
+                <div class="attendance-list glass-panel" id="attendance-roster">
+                    <p class="text-muted">Выберите группу и дату для отметки посещаемости.</p>
+                </div>
+            </section>
+
+            <!-- Reports View -->
+            <section id="reports-view" class="view-section">
+                <div class="action-bar glass-panel mb-2">
+                    <select id="report-group-select" class="glass-input">
+                        <option value="">Все группы...</option>
+                    </select>
+                    <button class="btn primary-btn" id="btn-generate-report"><i class="fa-solid fa-bolt"></i> Создать отчет</button>
+                </div>
+                <div class="table-container glass-panel">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Студент</th>
+                                <th>Всего занятий</th>
+                                <th>Посещено</th>
+                                <th>Процент</th>
+                                <th>Статус</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reports-table-body">
+                            <!-- Dynamic Reports injected here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <!-- Group Modal -->
+    <div class="modal" id="group-modal">
+        <div class="modal-content glass-panel">
+            <span class="close-modal">&times;</span>
+            <h2>Создать новую группу</h2>
+            <div class="form-group mt-2">
+                <label>Название группы</label>
+                <input type="text" id="group-name-input" class="glass-input full-width" placeholder="напр. Информатика 101">
+            </div>
+            <button class="btn primary-btn mt-2 full-width" id="submit-group">Сохранить группу</button>
+        </div>
+    </div>
+
+    <!-- User Modal -->
+    <div class="modal" id="user-modal">
+        <div class="modal-content glass-panel">
+            <span class="close-modal">&times;</span>
+            <h2>Добавить пользователя</h2>
+            <div class="form-group mt-2">
+                <label>Полное имя</label>
+                <input type="text" id="user-name-input" class="glass-input full-width" placeholder="Иван Иванов">
+            </div>
+            <div class="form-group mt-2">
+                <label>Роль</label>
+                <select id="user-role-input" class="glass-input full-width">
+                    <option value="student">Студент</option>
+                    <option value="teacher">Преподаватель</option>
+                </select>
+            </div>
+            <div class="form-group mt-2" id="user-group-container">
+                <label>Назначить группу</label>
+                <select id="user-group-input" class="glass-input full-width">
+                    <option value="">Нет</option>
+                </select>
+            </div>
+            <button class="btn primary-btn mt-2 full-width" id="submit-user">Сохранить</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
